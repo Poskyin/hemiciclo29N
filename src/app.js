@@ -307,7 +307,7 @@ function renderEncuestas(){
   <section class="panel stack">
     <h3>Evolución en 2026</h3>
     <div id="trend"></div>
-    <p class="small muted">Media mensual de las encuestas publicadas (sin el CIS). ${TREND.length} sondeos de enero a octubre.</p>
+    <p class="small muted">Media mensual de las encuestas publicadas (sin el CIS). ${TREND.length} sondeos de enero a noviembre.</p>
   </section>
   <section class="stack">
     <h3>Encuestas recientes</h3>
