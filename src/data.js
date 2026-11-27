@@ -695,6 +695,7 @@ const GROUPS = {
 /* ---------- Encuestas recientes ----------
    d: fecha (fin de campo o publicación según el agregador). seats: escaños publicados por la propia encuestadora. */
 const POLLS = [
+  {firm:"GESOP", media:"The Adelaide Review (Australia)", d:"2026-11-26", field:"Seguimiento diario 23–25 nov. · 902 · teléfono", PP:32.8,PSOE:28.1,VOX:16.5,FA:8.2,POD:0.7,SALF:1.5,ERC:2.5,JUNTS:1.0, seats:"PP 131–137 · PSOE 108–113 · Vox 53–57 · FA con Compromís y UPC 13–16 · ERC 9–12 · Junts 3–5 · Podemos 0 · SALF 0"},
   {firm:"40dB", media:"El País / SER", d:"2026-11-23", field:"Preelectoral II y seguimiento 10–21 nov. · 7.500 · en línea", PP:31.8,PSOE:30.9,VOX:17.3,FA:3.9,POD:1.1,SALF:1.3,CFV:1.3, seats:"PP 128 (130 con UPN; 127–136) · PSOE 124 (116–127) · Vox 57 (51–61) · FA y coaliciones territoriales 8–11 · Podemos 0–1"},
   {firm:"Sigma Dos", media:"El Mundo", d:"2026-11-22", field:"Seguimiento 16–21 nov. · 4.616", PP:31.7,PSOE:28.3,VOX:17.9,FA:7.2,POD:0.7,SALF:null, seats:"PP 124–130 · PSOE 113–119 · Vox 58–63 · FA 11–14 · ERC 10–12 · Bildu 6–7 · AA 5 · Junts 3–4 · PNV 3–4 · BNG 2–3 · CC 0–1 · Podemos 0"},
   {firm:"NC Report", media:"La Razón", d:"2026-11-23", field:"16–20 nov. · 1.000 · teléfono y en línea", PP:31.9,PSOE:27.2,VOX:19.0,FA:5.6,POD:null,SALF:null, seats:"PP 130–133 · PSOE 108–111 · Vox 64–66 · FA 8–9"},
@@ -817,6 +818,7 @@ const TREND = [
  [10,28.5,27.1,20.0,8.9,1.9,1.2],[10,30.9,26.7,19.0,7.0,1.7,1.7],[10,31.1,27.6,19.8,6.8,2.7,null],[10,32.1,27.0,18.6,4.6,1.9,null],[10,32.9,25.8,19.0,6.6,2.6,null],[10,30.6,26.1,19.9,8.2,2.8,null],
  [10,29.4,27.1,19.2,5.6,null,null],
  [11,31.8,30.9,17.3,5.2,1.1,1.3],[11,31.7,28.3,17.9,7.2,0.7,null],[11,31.9,27.2,19.0,5.6,null,null],[11,32.9,29.0,17.5,6.7,0.7,1.3],[11,30.2,32.6,16.9,5.2,1.0,1.4],[11,31.8,28.1,18.9,7.0,0.8,1.8],[11,31.5,28.7,18.6,6.5,null,null],[11,31.1,28.2,17.7,6.4,1.6,2.6],[11,31.7,28.7,18.4,5.5,1.0,2.2],[11,31.1,28.4,18.1,7.6,1.1,1.3],[11,30.3,29.8,17.9,5.8,1.1,1.9],[11,31.8,25.4,20.6,6.5,1.2,1.7],[11,33.0,28.0,18.0,6.9,1.3,0.4],[11,29.9,32.5,15.8,6.8,null,null],[11,31.2,28.4,18.3,7.6,0.9,2.1],[11,31.7,27.3,19.1,6.5,null,null],[11,31.1,28.2,17.3,7.4,null,null],[11,31.5,28.8,17.4,7.3,1.0,null],[11,31.7,27.4,18.3,null,null,null],[11,28.9,28.0,19.8,7.1,1.7,2.3],
+ [11,32.8,28.1,16.5,8.2,0.7,1.5],
  [11,32.2,30.2,17.6,4.8,1.1,1.7],[11,31.0,27.1,19.4,7.1,0.8,null],[11,31.5,26.9,19.4,6.5,2.1,1.5],[11,30.4,27.6,18.7,5.8,1.1,2.4],[11,29.5,27.2,19.6,5.9,2.2,2.0],[11,29.1,31.9,16.4,7.3,1.6,2.0],[11,28.5,27.8,19.6,6.9,1.0,2.7],[11,32.2,28.2,19.1,6.4,null,null],
  [11,31.5,30.3,18.0,4.9,1.1,1.7],[11,32.1,26.1,19.0,7.6,1.5,null],[11,31.5,26.9,19.0,6.9,0.9,1.6],[11,30.6,27.0,18.7,7.3,1.6,null],[11,28.4,31.7,16.9,7.3,1.7,2.0],[11,31.0,25.6,19.7,6.7,1.4,null],[11,31.6,27.8,19.1,5.6,1.2,2.2],[11,30.7,26.7,19.0,6.0,1.4,2.1],[11,30.8,26.4,18.2,6.4,2.2,1.6],[11,29.6,25.9,20.3,9.2,1.8,null],[11,31.1,26.4,18.7,8.4,1.6,2.5],
  [11,33.1,27.3,18.6,5.6,1.9,0.4],[11,28.3,31.1,17.3,7.6,1.7,2.0],[11,32.4,24.7,19.8,6.9,3.1,1.5],[11,31.9,29.9,18.0,5.0,1.2,2.0],[11,31.9,25.9,18.6,7.2,1.4,1.3],[11,33.0,25.6,19.3,6.9,2.4,null],[11,31.0,25.2,19.4,7.7,1.6,null],[11,31.5,28.6,18.6,6.1,1.5,1.7],[11,32.0,27.7,18.9,5.3,1.2,2.2],[11,29.8,25.9,19.9,8.1,1.2,1.7],[11,29.7,27.3,18.6,7.1,2.2,1.6],[11,31.1,25.3,19.2,7.6,1.8,1.9],[11,31.4,25.7,19.2,8.0,1.9,1.6],[11,28.3,27.6,20.8,7.8,2.6,2.4],
@@ -865,12 +867,13 @@ const CALENDAR = [
 
 /* ---------- Novedades (Resumen · «Lo último») ---------- */
 const NEWS = [
+  ["24–26 nov.", "GESOP publica un seguimiento diario en el medio australiano The Adelaide Review. El tercero (26 nov.) da al PP el 32,8%, al PSOE el 28,1%, a Vox el 16,5% y al Frente Amplio el 8,2%; PP y Vox sumarían entre 184 y 194 escaños. Con él, la media queda en PP 31,2%, PSOE 28,5%, Vox 18,3% y FA con Compromís 6,7%."],
   ["27 nov.", "Último día de campaña. Sánchez cierra en la Caja Mágica (Madrid) y pide el voto útil en las provincias pequeñas; Colau, en Villaverde (Madrid); Feijóo, en Sevilla tras pasar por Barcelona; Abascal, en la plaza de toros de Valencia. Montero cierra en Madrid con Pablo Iglesias."],
   ["26 nov.", "Debate a cuatro (Academia de Televisión, moderado por María Casado): 10,2 millones de espectadores y 70,6% de cuota. Bloques: vivienda, economía, corrupción, inmigración y pactos."],
   ["26 nov.", "En el debate, Sánchez y Colau coincidieron contra un Gobierno de PP y Vox, aunque Colau le pidió más medidas sobre alquileres. Feijóo y Abascal no se dirigieron la palabra; solo chocaron por Mercosur. Sánchez pidió a PP y Vox que reconozcan el resultado; Feijóo le retó a dejar el escaño y el aforamiento si pierde."],
   ["25 nov.", "Termina el plazo para depositar el voto por correo: se supera el millón de votos, un 59% menos que en 2023."],
   ["23 nov.", "Debate de ocho portavoces en RTVE, sin Podemos. Rufián habló también en nombre de su alianza con Podemos."],
-  ["20–23 nov.", "Última tanda de encuestas: 20 privadas, además del CIS. Media (sin CIS): PP 31,2%, PSOE 28,5%, Vox 18,3% y Frente Amplio con Compromís 6,6%. Desde el 24 no se pueden publicar encuestas."],
+  ["20–23 nov.", "Última tanda de encuestas publicadas en España: 20 privadas, además del CIS. Desde el 24 la ley prohíbe publicarlas en España."],
   ["23 nov.", "El barómetro de noviembre del CIS da al PSOE el 34,4% y al PP el 24,7%; Vox baja al 15,6%."],
   ["23 nov.", "Sánchez anuncia un impuesto a los patrimonios de más de 100 millones. Feijóo promete tres leyes de vivienda, una auditoría general y un plan para el tren en Andalucía en su primer Consejo de Ministros."],
   ["21 nov.", "La Junta Electoral confirma que Podemos no estará en el debate a cuatro y pide a las cadenas que le compensen con información."],
@@ -963,6 +966,8 @@ const PARLIAMENTS = [
 ];
 
 const SOURCES = [
+  ["GESOP en The Adelaide Review, tercera entrega (Libertad Digital)", "https://www.libertaddigital.com/espana/2026-11-27/tercer-sondeo-australiano-fuerte-subida-del-pp-caida-del-psoe-y-recuperacion-del-frente-amplio-7498257/"],
+  ["The Adelaide Review", "https://www.adelaidereview.com.au"],
   ["Audiencia del debate a cuatro (elDiario.es / Vertele)", "https://www.eldiario.es/vertele/audiencias-tv/jueves-26-noviembre-2026-debate-cuatro-10-millones-siguen-la-1-rtve-lider-antena-3-cuatro-consolidada-telecinco-sanchez-feijoo-colau-abascal_1_13697826.html"],
   ["El debate a cuatro, por bloques (Infobae)", "https://www.infobae.com/espana/2026/11/27/el-debate-a-cuatro-fue-una-batalla-de-dos-bloques-pedro-y-ada-se-tutearon-mientras-que-feijoo-y-abascal-ni-se-interpelaron-y-prefirieron-hablar-de-corrupcion-jessica-y-mandar-callar-a-colau/"],
   ["Sánchez y Colau dialogan; Feijóo y Abascal se evitan (El Folio)", "https://elfolio.es/debate-a-cuatro-sanchez-colau-feijoo-abascal-pactos/"],
