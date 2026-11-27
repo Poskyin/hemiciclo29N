@@ -492,7 +492,7 @@ footer{max-width:1180px; margin:0 auto; padding-inline:16px; padding-block:24px 
   <section class="view" id="v-calendario" role="tabpanel" aria-labelledby="tab-calendario" hidden></section>
 </main>
 <footer>
-  <span><b>Two-Hemiciclo 29N</b> · Web informativa independiente sobre las elecciones generales del 29 de noviembre de 2026. Datos actualizados el 27 de noviembre de 2026.</span>
+  <span><b>Two-Hemiciclo 29N</b> · Web informativa independiente sobre las elecciones generales del 29 de noviembre de 2026. Datos actualizados el 28 de noviembre de 2026.</span>
   <span>Las proyecciones de escaños son un cálculo propio a partir de encuestas publicadas; no son una encuesta ni una predicción.</span>
 </footer>
 <script>
@@ -763,8 +763,8 @@ function dhondt(share, seats, barrier){
 }
 
 
-/* ===== Datos de la plataforma (actualizados el 27 de noviembre de 2026) ===== */
-const UPDATED = "27 de noviembre de 2026";
+/* ===== Datos de la plataforma (actualizados el 28 de noviembre de 2026) ===== */
+const UPDATED = "28 de noviembre de 2026";
 const ELECTION_DATE = "2026-11-29T09:00:00+01:00";
 
 /* Orden de izquierda a derecha para el hemiciclo */
@@ -801,7 +801,7 @@ const ALL_ORDER = ["POD","AA","UPC","CFV","FA","BILDU","BNG","ERC","PSOE","ASG",
 
 /* ---------- Programas y documentos programáticos ----------
    Cada partido tiene varios documentos (docs). kind: "2026" precampaña (2025-2026), "doc" documento de partido reciente, "2023" programa electoral 23-J, "otro" otros documentos.
-   A 27 de noviembre de 2026 han publicado programa todos los partidos con grupo en el Congreso, además de Podemos y SALF. */
+   A 28 de noviembre de 2026 han publicado programa todos los partidos con grupo en el Congreso, además de Podemos y SALF. */
 const PROGRAMS = {
   PP: {
     pitch:"Programa «La reconstrucción nacional» (10 nov.): 249 medidas en cuatro bloques (administración y seguridad, regeneración democrática, modelo territorial y políticas económicas y sociales). Un millón de viviendas, rebajas fiscales para jóvenes y autónomos, autoridad única de inmigración, recuperar la sedición y derogar la amnistía. Antes firmó un «Contrato con España» de quince compromisos.",
@@ -1460,6 +1460,7 @@ const GROUPS = {
 /* ---------- Encuestas recientes ----------
    d: fecha (fin de campo o publicación según el agregador). seats: escaños publicados por la propia encuestadora. */
 const POLLS = [
+  {firm:"GESOP", media:"The Adelaide Review (Australia)", d:"2026-11-27", field:"Seguimiento diario 24–26 nov. · 900 · teléfono", PP:33.0,PSOE:28.0,VOX:16.4,FA:8.0,POD:0.7,SALF:1.8,ERC:2.7,JUNTS:1.0, seats:"PP 132–138 · PSOE 108–113 · Vox 53–57 · FA con Compromís y UPC 12–15 · ERC 9–12 · Junts 3–4 · Podemos 0 · SALF 0"},
   {firm:"GESOP", media:"The Adelaide Review (Australia)", d:"2026-11-26", field:"Seguimiento diario 23–25 nov. · 902 · teléfono", PP:32.8,PSOE:28.1,VOX:16.5,FA:8.2,POD:0.7,SALF:1.5,ERC:2.5,JUNTS:1.0, seats:"PP 131–137 · PSOE 108–113 · Vox 53–57 · FA con Compromís y UPC 13–16 · ERC 9–12 · Junts 3–5 · Podemos 0 · SALF 0"},
   {firm:"40dB", media:"El País / SER", d:"2026-11-23", field:"Preelectoral II y seguimiento 10–21 nov. · 7.500 · en línea", PP:31.8,PSOE:30.9,VOX:17.3,FA:3.9,POD:1.1,SALF:1.3,CFV:1.3, seats:"PP 128 (130 con UPN; 127–136) · PSOE 124 (116–127) · Vox 57 (51–61) · FA y coaliciones territoriales 8–11 · Podemos 0–1"},
   {firm:"Sigma Dos", media:"El Mundo", d:"2026-11-22", field:"Seguimiento 16–21 nov. · 4.616", PP:31.7,PSOE:28.3,VOX:17.9,FA:7.2,POD:0.7,SALF:null, seats:"PP 124–130 · PSOE 113–119 · Vox 58–63 · FA 11–14 · ERC 10–12 · Bildu 6–7 · AA 5 · Junts 3–4 · PNV 3–4 · BNG 2–3 · CC 0–1 · Podemos 0"},
@@ -1583,6 +1584,7 @@ const TREND = [
  [10,28.5,27.1,20.0,8.9,1.9,1.2],[10,30.9,26.7,19.0,7.0,1.7,1.7],[10,31.1,27.6,19.8,6.8,2.7,null],[10,32.1,27.0,18.6,4.6,1.9,null],[10,32.9,25.8,19.0,6.6,2.6,null],[10,30.6,26.1,19.9,8.2,2.8,null],
  [10,29.4,27.1,19.2,5.6,null,null],
  [11,31.8,30.9,17.3,5.2,1.1,1.3],[11,31.7,28.3,17.9,7.2,0.7,null],[11,31.9,27.2,19.0,5.6,null,null],[11,32.9,29.0,17.5,6.7,0.7,1.3],[11,30.2,32.6,16.9,5.2,1.0,1.4],[11,31.8,28.1,18.9,7.0,0.8,1.8],[11,31.5,28.7,18.6,6.5,null,null],[11,31.1,28.2,17.7,6.4,1.6,2.6],[11,31.7,28.7,18.4,5.5,1.0,2.2],[11,31.1,28.4,18.1,7.6,1.1,1.3],[11,30.3,29.8,17.9,5.8,1.1,1.9],[11,31.8,25.4,20.6,6.5,1.2,1.7],[11,33.0,28.0,18.0,6.9,1.3,0.4],[11,29.9,32.5,15.8,6.8,null,null],[11,31.2,28.4,18.3,7.6,0.9,2.1],[11,31.7,27.3,19.1,6.5,null,null],[11,31.1,28.2,17.3,7.4,null,null],[11,31.5,28.8,17.4,7.3,1.0,null],[11,31.7,27.4,18.3,null,null,null],[11,28.9,28.0,19.8,7.1,1.7,2.3],
+ [11,33.0,28.0,16.4,8.0,0.7,1.8],
  [11,32.8,28.1,16.5,8.2,0.7,1.5],
  [11,32.2,30.2,17.6,4.8,1.1,1.7],[11,31.0,27.1,19.4,7.1,0.8,null],[11,31.5,26.9,19.4,6.5,2.1,1.5],[11,30.4,27.6,18.7,5.8,1.1,2.4],[11,29.5,27.2,19.6,5.9,2.2,2.0],[11,29.1,31.9,16.4,7.3,1.6,2.0],[11,28.5,27.8,19.6,6.9,1.0,2.7],[11,32.2,28.2,19.1,6.4,null,null],
  [11,31.5,30.3,18.0,4.9,1.1,1.7],[11,32.1,26.1,19.0,7.6,1.5,null],[11,31.5,26.9,19.0,6.9,0.9,1.6],[11,30.6,27.0,18.7,7.3,1.6,null],[11,28.4,31.7,16.9,7.3,1.7,2.0],[11,31.0,25.6,19.7,6.7,1.4,null],[11,31.6,27.8,19.1,5.6,1.2,2.2],[11,30.7,26.7,19.0,6.0,1.4,2.1],[11,30.8,26.4,18.2,6.4,2.2,1.6],[11,29.6,25.9,20.3,9.2,1.8,null],[11,31.1,26.4,18.7,8.4,1.6,2.5],
@@ -1624,7 +1626,7 @@ const CALENDAR = [
   {d:"2026-11-23", t:"Debate de ocho portavoces en RTVE, moderado por Xabier Fortes: Ester Muñoz (PP), Patxi López (PSOE), Pepa Millán (Vox), Emilio Delgado (FA), Gabriel Rufián (ERC), Míriam Nogueras (Junts), Oskar Matute (EH Bildu) y Maribel Vaquero (PNV)", k:"hecho"},
   {d:"2026-11-25", t:"Último día para depositar el voto por correo en Correos. Se superó el millón de votos por correo", k:"hecho"},
   {d:"2026-11-26", t:"Debate a cuatro Sánchez–Feijóo–Abascal–Colau, organizado por la Academia de Televisión y moderado por María Casado: 10,2 millones de espectadores (70,6% de cuota). Sin Podemos", k:"hecho"},
-  {d:"2026-11-27", t:"Cierres de campaña: Sánchez (Caja Mágica) y Colau (Villaverde) en Madrid, Feijóo en Sevilla, Abascal en Valencia. Termina la campaña (24:00 h)", k:"plazo"},
+  {d:"2026-11-27", t:"Cierres de campaña: Sánchez (Caja Mágica) y Colau (Villaverde) en Madrid, Feijóo en Sevilla, Abascal en Valencia. Termina la campaña (24:00 h)", k:"hecho"},
   {d:"2026-11-28", t:"Jornada de reflexión", k:"plazo"},
   {d:"2026-11-29", t:"Elecciones generales: Congreso y Senado", k:"votante"},
   {d:"2026-12-23", t:"Sesión constitutiva de las nuevas Cortes (10:00 h)", k:"plazo"}
@@ -1632,7 +1634,7 @@ const CALENDAR = [
 
 /* ---------- Novedades (Resumen · «Lo último») ---------- */
 const NEWS = [
-  ["24–26 nov.", "GESOP publica un seguimiento diario en el medio australiano The Adelaide Review. El tercero (26 nov.) da al PP el 32,8%, al PSOE el 28,1%, a Vox el 16,5% y al Frente Amplio el 8,2%; PP y Vox sumarían entre 184 y 194 escaños. Con él, la media queda en PP 31,2%, PSOE 28,5%, Vox 18,3% y FA con Compromís 6,7%."],
+  ["24–27 nov.", "GESOP publica un seguimiento diario en el medio australiano The Adelaide Review. El cuarto (27 nov.) da al PP el 33,0%, al PSOE el 28,0%, a Vox el 16,4% y al Frente Amplio el 8,0%; PP y Vox sumarían entre 185 y 195 escaños. Con él, la media queda en PP 31,2%, PSOE 28,5%, Vox 18,3% y FA con Compromís 6,7%."],
   ["27 nov.", "Último día de campaña. Sánchez cierra en la Caja Mágica (Madrid) y pide el voto útil en las provincias pequeñas; Colau, en Villaverde (Madrid); Feijóo, en Sevilla tras pasar por Barcelona; Abascal, en la plaza de toros de Valencia. Montero cierra en Madrid con Pablo Iglesias."],
   ["26 nov.", "Debate a cuatro (Academia de Televisión, moderado por María Casado): 10,2 millones de espectadores y 70,6% de cuota. Bloques: vivienda, economía, corrupción, inmigración y pactos."],
   ["26 nov.", "En el debate, Sánchez y Colau coincidieron contra un Gobierno de PP y Vox, aunque Colau le pidió más medidas sobre alquileres. Feijóo y Abascal no se dirigieron la palabra; solo chocaron por Mercosur. Sánchez pidió a PP y Vox que reconozcan el resultado; Feijóo le retó a dejar el escaño y el aforamiento si pierde."],
