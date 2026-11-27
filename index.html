@@ -492,7 +492,7 @@ footer{max-width:1180px; margin:0 auto; padding-inline:16px; padding-block:24px 
   <section class="view" id="v-calendario" role="tabpanel" aria-labelledby="tab-calendario" hidden></section>
 </main>
 <footer>
-  <span><b>Two-Hemiciclo 29N</b> · Web informativa independiente sobre las elecciones generales del 29 de noviembre de 2026. Datos actualizados el 23 de noviembre de 2026.</span>
+  <span><b>Two-Hemiciclo 29N</b> · Web informativa independiente sobre las elecciones generales del 29 de noviembre de 2026. Datos actualizados el 27 de noviembre de 2026.</span>
   <span>Las proyecciones de escaños son un cálculo propio a partir de encuestas publicadas; no son una encuesta ni una predicción.</span>
 </footer>
 <script>
@@ -763,8 +763,8 @@ function dhondt(share, seats, barrier){
 }
 
 
-/* ===== Datos de la plataforma (actualizados el 23 de noviembre de 2026) ===== */
-const UPDATED = "23 de noviembre de 2026";
+/* ===== Datos de la plataforma (actualizados el 27 de noviembre de 2026) ===== */
+const UPDATED = "27 de noviembre de 2026";
 const ELECTION_DATE = "2026-11-29T09:00:00+01:00";
 
 /* Orden de izquierda a derecha para el hemiciclo */
@@ -801,12 +801,12 @@ const ALL_ORDER = ["POD","AA","UPC","CFV","FA","BILDU","BNG","ERC","PSOE","ASG",
 
 /* ---------- Programas y documentos programáticos ----------
    Cada partido tiene varios documentos (docs). kind: "2026" precampaña (2025-2026), "doc" documento de partido reciente, "2023" programa electoral 23-J, "otro" otros documentos.
-   A 23 de noviembre de 2026 han publicado programa todos los partidos con grupo en el Congreso, además de Podemos y SALF. */
+   A 27 de noviembre de 2026 han publicado programa todos los partidos con grupo en el Congreso, además de Podemos y SALF. */
 const PROGRAMS = {
   PP: {
     pitch:"Programa «La reconstrucción nacional» (10 nov.): 249 medidas en cuatro bloques (administración y seguridad, regeneración democrática, modelo territorial y políticas económicas y sociales). Un millón de viviendas, rebajas fiscales para jóvenes y autónomos, autoridad única de inmigración, recuperar la sedición y derogar la amnistía. Antes firmó un «Contrato con España» de quince compromisos.",
     docs:[
-      {kind:"2026", label:"Últimos anuncios", isNew:true, title:"Primer Consejo de Ministros", date:"23 nov. 2026", url:"https://www.publico.es/politica/ultima-hora-campana-electoral-29n-directo-5.html", more:[["Resumen (Moncloa.com)","https://www.moncloa.com/page/18961/?mode=joined&order=ASC&start=2950"],["Mensaje de Feijóo en X","https://x.com/NunezFeijoo/status/2124779655026860035"]], sections:[{"topic": "Entrevista en ABC (23 nov.)", "items": ["Si gobierna, en su primer Consejo de Ministros aprobaría tres leyes de vivienda, una auditoría general del Estado y un plan para el corredor ferroviario de Andalucía.", "Dice que no aceptará de la UE reglas fiscales más estrictas que las que tuvo el Gobierno de Sánchez."]}]},
+      {kind:"2026", label:"Últimos anuncios", title:"Primer Consejo de Ministros", date:"23 nov. 2026", url:"https://www.publico.es/politica/ultima-hora-campana-electoral-29n-directo-5.html", more:[["Resumen (Moncloa.com)","https://www.moncloa.com/page/18961/?mode=joined&order=ASC&start=2950"],["Mensaje de Feijóo en X","https://x.com/NunezFeijoo/status/2124779655026860035"]], sections:[{"topic": "Entrevista en ABC (23 nov.)", "items": ["Si gobierna, en su primer Consejo de Ministros aprobaría tres leyes de vivienda, una auditoría general del Estado y un plan para el corredor ferroviario de Andalucía.", "Dice que no aceptará de la UE reglas fiscales más estrictas que las que tuvo el Gobierno de Sánchez."]}]},
       {kind:"2026", label:"Programa 29-N", title:"La reconstrucción nacional", date:"10 nov. 2026", url:"https://www.democrata.es/uploads/s1/35/09/79/8/la-reconstruccion-nacional.pdf", more:[["Resumen del programa (Demócrata)","https://www.democrata.es/en/general-elections-spain/pp-election-manifesto-for-29n-read-here-feijoo-249-proposals/"],["Presentación de Feijóo (Infobae)","https://www.infobae.com/espana/2026/11/10/el-pp-presenta-su-programa-electoral-para-concurrir-al-29-n-el-proyecto-no-tiene-unicornios-dice-la-verdad/"]], sections:[
         {topic:"El documento", items:["82 páginas y 249 medidas numeradas. Ocho (las 83, 109, 132, 164, 167, 173, 200 y 210) se anunciarán durante la campaña.","No incluye memoria económica: no calcula el coste de las rebajas de impuestos ni de las inversiones.","Primeros 100 días: auditoría del gasto, reforma de RTVE y EFE y suspender el calendario de cierre de las nucleares."]},
         {topic:"Vivienda", items:["Un millón de viviendas en la legislatura; derogar la Ley de Vivienda, con las zonas tensionadas y los índices de precios.","Licencias resueltas en tres meses, con silencio positivo.","IVA del 4% (ahora 10%) en la primera vivienda para menores de 40 años y avales públicos de hasta el 20% del valor para la entrada.","«Hucha Hogar Joven»: aportaciones de hasta 2.000 € al año con deducción del 20%. Ventajas fiscales a caseros que renueven con subidas por debajo del IPC.","Desalojo de okupas en 48 horas."]},
@@ -897,7 +897,7 @@ const PROGRAMS = {
   PSOE: {
     pitch:"Hace campaña con su paquete de vivienda (regulación del alquiler, préstamos a coste cero para la primera compra y deducción por alquiler), el balance económico y el rechazo a un Gobierno con Vox. Programa «La fuerza de seguir avanzando» (15 nov.): vivienda como derecho fundamental, 1% del PIB y 100.000 viviendas públicas, jornada de 37,5 horas, más impuestos al capital y a las grandes fortunas, y pensiones con el IPC en la Constitución. Antes, su último documento programático era la ponencia de su congreso de 2024.",
     docs:[
-      {kind:"2026", label:"Últimos anuncios", isNew:true, title:"Impuesto a los «ultrarricos»", date:"23 nov. 2026", url:"https://www.elboletin.com/sanchez-anuncia-un-impuesto-a-los-ultrarricos-para-financiar-vivienda-y-la-prestacion-por-crianza/", more:[["Directo del 23 nov. (Diario de Pontevedra)","https://www.diariodepontevedra.es/espana/directo-29n/202611230927541478198.html"]], sections:[{"topic": "Anuncio en un vídeo en X (23 nov.)", "items": ["Nuevo impuesto a los patrimonios de más de 100 millones de euros, que el PSOE incluirá en su programa. Calcula que recaudaría 2.000 millones.", "El dinero iría a vivienda protegida, a las pensiones y a una prestación por crianza de hijos."]}]},
+      {kind:"2026", label:"Últimos anuncios", title:"Impuesto a los «ultrarricos»", date:"23 nov. 2026", url:"https://www.elboletin.com/sanchez-anuncia-un-impuesto-a-los-ultrarricos-para-financiar-vivienda-y-la-prestacion-por-crianza/", more:[["Directo del 23 nov. (Diario de Pontevedra)","https://www.diariodepontevedra.es/espana/directo-29n/202611230927541478198.html"]], sections:[{"topic": "Anuncio en un vídeo en X (23 nov.)", "items": ["Nuevo impuesto a los patrimonios de más de 100 millones de euros, que el PSOE incluirá en su programa. Calcula que recaudaría 2.000 millones.", "El dinero iría a vivienda protegida, a las pensiones y a una prestación por crianza de hijos."]}]},
       {kind:"2026", label:"Programa 29-N", title:"La fuerza de seguir avanzando", date:"15 nov. 2026", url:"https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf", more:[["Presentación en Alcorcón (PSOE)","https://www.psoe.es/actualidad/noticias-actualidad/pedro-sanchez-el-29n-haremos-un-referendum-en-favor-de-la-buena-politica-frente-a-la-mala-educacion-de-la-derecha-y-la-ultraderecha/"],["Resumen (Infobae)","https://www.infobae.com/espana/2026/11/15/consulta-en-pdf-el-programa-electoral-del-psoe-para-las-elecciones-generales-impuesto-a-fondos-buitre-aborto-blindado-y-rechazo-al-5-en-defensa/"],["Resumen (BilbaoHiria)","https://bilbaohiria.com/actualidad/programa-electoral-psoe-29n-2026-resumen-propuestas"]], sections:[{"topic": "El documento", "items": ["113 páginas en cinco bloques: economía y trabajo, vivienda, igualdad, calidad democrática y política exterior. Presentado en Alcorcón el 15 de noviembre."]},{"topic": "Vivienda", "items": ["Reformar el artículo 47 de la Constitución para que la vivienda sea un derecho fundamental.", "Dedicar el 1% del PIB al año a vivienda y crear un parque público estatal de 100.000 viviendas asequibles.", "Préstamos sin intereses de hasta 50.000 € para la primera compra.", "Congelar de forma temporal los alquileres que superen los índices de referencia en zonas tensionadas; contratos más largos y protección de inquilinos vulnerables.", "Impuesto progresivo a fondos y grandes propietarios por las viviendas que no se alquilan como residencia; mantener el límite a la compra por fondos; recargo municipal a las estancias turísticas.", "Desalojo de viviendas okupadas en 48 horas."]},{"topic": "Trabajo y salarios", "items": ["Jornada de 37,5 horas, con el objetivo de llegar a 35.", "Salario mínimo siempre por encima del 60% del salario medio; más control de las horas extra y reforma del despido improcedente.", "Ley de Salarios Justos: más impuestos a las cotizadas cuyo primer ejecutivo cobre más de 100 veces la mediana de la plantilla.", "Fondo España Crece de 120.000 millones; I+D pública del 1,5% del PIB en 2035."]},{"topic": "Impuestos", "items": ["Tipo máximo del 35% para rentas del capital de más de 300.000 €.", "Tasa Tobin del 0,2% al 0,4%.", "Nuevos impuestos a grandes tecnológicas, jets privados y viajes de lujo; deducciones en el IRPF para rentas medias y bajas."]},{"topic": "Pensiones, sanidad y familias", "items": ["Pensiones con el IPC, recogido en la Constitución.", "Sanidad pública en torno al 7% del PIB; dentista público poco a poco (hasta 200 € al año, primero para rentas medias y bajas); primera consulta de psicología gratis en 30 días como máximo.", "0–3 años universal, primera matrícula gratis en la universidad pública y becas Erasmus de 1.000 a 1.500 € al mes.", "«Cuenta de Futuro» de 1.000 € por recién nacido y bono social único para luz, calefacción, transporte, telecomunicaciones y agua."]},{"topic": "Clima y energía", "items": ["Mantener el cierre de las nucleares hasta 2035.", "81% de electricidad renovable en 2030.", "Agencia Estatal de Protección Civil y Emergencias."]},{"topic": "Derechos e instituciones", "items": ["Proteger en la Constitución la salud, el aborto y la eutanasia.", "Nueva Ley de Seguridad Ciudadana que sustituya a la «ley mordaza».", "Agencia Independiente de Integridad Pública contra la corrupción y ley de grupos de interés.", "Figura legal de «unión de amistad» para quienes se cuidan sin ser familia."]},{"topic": "Inmigración y exterior", "items": ["Plan de Integración y Ciudadanía 2026-2030 con 500 millones iniciales; contratación en origen y homologación ágil de títulos.", "Rechaza llevar el gasto en defensa al 5% del PIB; defensa europea común y reconocimiento de Palestina."]}]},
       {kind:"2026", label:"Últimos anuncios", title:"Dimisión de Puente, decretos y debates", date:"3–10 nov. 2026", url:"https://www.democrata.es/elecciones-generales-espana/sanchez-la-septima-medidas-sociales-29n/", more:[["Dimisión de Puente (The Objective)","https://theobjective.com/espana/politica/2026-11-03/oscar-puente-crisis-ferroviaria/"],["Puente seguirá en la papeleta (El Debate/EFE)","https://www.eldebate.com/espana/20261103/puente-figurara-como-numero-papeleta-psoe-valladolid-pese-renuncia_476934.html"],["Decreto de familias monoparentales (Deia)","https://www.deia.eus/politica/2026/11/10/consejo-ministros-aprueba-decreto-ley-11740535.html"],["Decretos de vivienda el 12 nov. (idealista)","https://www.idealista.com/news/inmobiliario/vivienda/2026/11/05/922768-la-diputacion-permantente-votara-el-12-de-noviembre-los-decretos-de-vivienda-del"]], sections:[
         {topic:"Puente y Valladolid", items:["Óscar Puente dimite como ministro de Transportes (3 nov.) y renuncia a encabezar la lista por Valladolid. Carlos Cuerpo asume Transportes de forma transitoria hasta las elecciones.","Puente seguirá en la papeleta: la lista ya está proclamada y no se imprimen papeletas nuevas. Si sale elegido, el acta pasará a la número dos, la ministra Ana Redondo."]},
@@ -1618,11 +1618,11 @@ const CALENDAR = [
   {d:"2026-11-17", t:"Podemos presenta su programa. EH Bildu y Junts publican los suyos entre el 16 y el 19", k:"hecho"},
   {d:"2026-11-19", t:"Cara a cara Sánchez–Feijóo, organizado por la Academia de Televisión: casi 10 millones de espectadores (69,7% de cuota)", k:"hecho"},
   {d:"2026-11-19", t:"Último día para solicitar el voto por correo", k:"hecho"},
-  {d:"2026-11-23", t:"Último día en que pueden publicarse encuestas (del 24 al 28 está prohibido)", k:"plazo"},
-  {d:"2026-11-23", t:"Debate de ocho portavoces en RTVE (22:00), moderado por Xabier Fortes: PP, PSOE, Vox, Frente Amplio, ERC, Junts, EH Bildu y PNV. La Junta Electoral rechazó que entrara Podemos", k:"debate"},
-  {d:"2026-11-25", t:"Último día para depositar el voto por correo en Correos", k:"votante"},
-  {d:"2026-11-26", t:"Debate a cuatro de la Academia de Televisión, en RTVE: Sánchez, Feijóo, Abascal y Colau. La Junta Electoral confirmó que Podemos no estará y pidió a las cadenas una compensación informativa", k:"debate"},
-  {d:"2026-11-27", t:"Termina la campaña (24:00 h)", k:"plazo"},
+  {d:"2026-11-23", t:"Último día en que pueden publicarse encuestas (del 24 al 28 está prohibido)", k:"hecho"},
+  {d:"2026-11-23", t:"Debate de ocho portavoces en RTVE, moderado por Xabier Fortes: Ester Muñoz (PP), Patxi López (PSOE), Pepa Millán (Vox), Emilio Delgado (FA), Gabriel Rufián (ERC), Míriam Nogueras (Junts), Oskar Matute (EH Bildu) y Maribel Vaquero (PNV)", k:"hecho"},
+  {d:"2026-11-25", t:"Último día para depositar el voto por correo en Correos. Se superó el millón de votos por correo", k:"hecho"},
+  {d:"2026-11-26", t:"Debate a cuatro Sánchez–Feijóo–Abascal–Colau, organizado por la Academia de Televisión y moderado por María Casado: 10,2 millones de espectadores (70,6% de cuota). Sin Podemos", k:"hecho"},
+  {d:"2026-11-27", t:"Cierres de campaña: Sánchez (Caja Mágica) y Colau (Villaverde) en Madrid, Feijóo en Sevilla, Abascal en Valencia. Termina la campaña (24:00 h)", k:"plazo"},
   {d:"2026-11-28", t:"Jornada de reflexión", k:"plazo"},
   {d:"2026-11-29", t:"Elecciones generales: Congreso y Senado", k:"votante"},
   {d:"2026-12-23", t:"Sesión constitutiva de las nuevas Cortes (10:00 h)", k:"plazo"}
@@ -1630,16 +1630,16 @@ const CALENDAR = [
 
 /* ---------- Novedades (Resumen · «Lo último») ---------- */
 const NEWS = [
-  ["20–23 nov.", "Última tanda de encuestas: 20 privadas nuevas, además del CIS. En la media (sin CIS) quedan PP 31,2%, PSOE 28,5%, Vox 18,3% y Frente Amplio con Compromís 6,6%. El PSOE sube en casi todas; ganan PP las privadas salvo SW Demoscopia y Cluster17. Del 24 al 28 está prohibido publicar encuestas."],
+  ["27 nov.", "Último día de campaña. Sánchez cierra en la Caja Mágica (Madrid) y pide el voto útil en las provincias pequeñas; Colau, en Villaverde (Madrid); Feijóo, en Sevilla tras pasar por Barcelona; Abascal, en la plaza de toros de Valencia. Montero cierra en Madrid con Pablo Iglesias."],
+  ["26 nov.", "Debate a cuatro (Academia de Televisión, moderado por María Casado): 10,2 millones de espectadores y 70,6% de cuota. Bloques: vivienda, economía, corrupción, inmigración y pactos."],
+  ["26 nov.", "En el debate, Sánchez y Colau coincidieron contra un Gobierno de PP y Vox, aunque Colau le pidió más medidas sobre alquileres. Feijóo y Abascal no se dirigieron la palabra; solo chocaron por Mercosur. Sánchez pidió a PP y Vox que reconozcan el resultado; Feijóo le retó a dejar el escaño y el aforamiento si pierde."],
+  ["25 nov.", "Termina el plazo para depositar el voto por correo: se supera el millón de votos, un 59% menos que en 2023."],
+  ["23 nov.", "Debate de ocho portavoces en RTVE, sin Podemos. Rufián habló también en nombre de su alianza con Podemos."],
+  ["20–23 nov.", "Última tanda de encuestas: 20 privadas, además del CIS. Media (sin CIS): PP 31,2%, PSOE 28,5%, Vox 18,3% y Frente Amplio con Compromís 6,6%. Desde el 24 no se pueden publicar encuestas."],
   ["23 nov.", "El barómetro de noviembre del CIS da al PSOE el 34,4% y al PP el 24,7%; Vox baja al 15,6%."],
-  ["23 nov.", "Sánchez anuncia un impuesto a los patrimonios de más de 100 millones para financiar vivienda protegida, pensiones y una prestación por crianza. Feijóo dice que en su primer Consejo de Ministros aprobaría tres leyes de vivienda, una auditoría general y un plan para el tren en Andalucía."],
-  ["23 nov.", "Esta noche, debate de ocho portavoces en RTVE (22:00), sin Podemos."],
-  ["21 nov.", "La Junta Electoral confirma que Podemos tampoco estará en el debate a cuatro del 26 y pide a las cadenas que le compensen con información. Montero dice que Rufián hablará por su alianza en el debate de portavoces."],
-  ["21–22 nov.", "Récord de llegadas a Canarias: más de 2.500 personas en un fin de semana; El Hierro supera las 10.000 en noviembre."],
-  ["19 nov.", "Cara a cara Sánchez–Feijóo: casi 10 millones de espectadores (69,7% de cuota). En la encuesta de elDiario.es, el 45,2% ve ganador a Feijóo y el 31,9% a Sánchez, pero solo un 1% dice que cambiará su voto."],
-  ["19 nov.", "Ya han publicado programa todos los partidos con representación: EH Bildu y Junts fueron los últimos."],
-  ["17 nov.", "Podemos presenta su programa, «Así de básico: paz, casa y trabajo» (442 propuestas)."],
-  ["15 nov.", "El PSOE presenta su programa, «La fuerza de seguir avanzando»."],
+  ["23 nov.", "Sánchez anuncia un impuesto a los patrimonios de más de 100 millones. Feijóo promete tres leyes de vivienda, una auditoría general y un plan para el tren en Andalucía en su primer Consejo de Ministros."],
+  ["21 nov.", "La Junta Electoral confirma que Podemos no estará en el debate a cuatro y pide a las cadenas que le compensen con información."],
+  ["19 nov.", "Cara a cara Sánchez–Feijóo: casi 10 millones de espectadores (69,7% de cuota)."],
 ];
 
 
@@ -1660,7 +1660,8 @@ const CONTEXT = [
   ["10 nov. 2026","El PP presenta su programa, el primero de los grandes partidos. La campaña empieza el 13."],
   ["12–15 nov. 2026","Vox (12), Frente Amplio (12) y PSOE (15) presentan sus programas. Se cierran los debates: cara a cara el 19, portavoces el 23 y debate a cuatro el 26."],
   ["17–19 nov. 2026","Podemos, EH Bildu y Junts publican sus programas. Cara a cara Sánchez–Feijóo, con casi 10 millones de espectadores."],
-  ["23 nov. 2026","Último día para publicar encuestas. Todas las privadas salvo SW Demoscopia y Cluster17 dan ganador al PP, y todas las que publican escaños salvo SW Demoscopia dan mayoría a PP y Vox. El CIS de noviembre pone primero al PSOE."]
+  ["23 nov. 2026","Último día para publicar encuestas. Todas las privadas salvo SW Demoscopia y Cluster17 dan ganador al PP, y todas las que publican escaños salvo SW Demoscopia dan mayoría a PP y Vox. El CIS de noviembre pone primero al PSOE."],
+  ["26 nov. 2026","Debate a cuatro con Sánchez, Feijóo, Abascal y Colau: 10,2 millones de espectadores. Sánchez y Colau se trataron como posibles socios; Feijóo y Abascal no se dirigieron la palabra."]
 ];
 
 /* ---------- Parlamentos autonómicos (resultado de las últimas elecciones de cada comunidad) ----------
@@ -1727,6 +1728,12 @@ const PARLIAMENTS = [
 ];
 
 const SOURCES = [
+  ["Audiencia del debate a cuatro (elDiario.es / Vertele)", "https://www.eldiario.es/vertele/audiencias-tv/jueves-26-noviembre-2026-debate-cuatro-10-millones-siguen-la-1-rtve-lider-antena-3-cuatro-consolidada-telecinco-sanchez-feijoo-colau-abascal_1_13697826.html"],
+  ["El debate a cuatro, por bloques (Infobae)", "https://www.infobae.com/espana/2026/11/27/el-debate-a-cuatro-fue-una-batalla-de-dos-bloques-pedro-y-ada-se-tutearon-mientras-que-feijoo-y-abascal-ni-se-interpelaron-y-prefirieron-hablar-de-corrupcion-jessica-y-mandar-callar-a-colau/"],
+  ["Sánchez y Colau dialogan; Feijóo y Abascal se evitan (El Folio)", "https://elfolio.es/debate-a-cuatro-sanchez-colau-feijoo-abascal-pactos/"],
+  ["Reconocer el resultado y el aforamiento (La Séptima)", "https://www.la7tv.es/politica/feijoo-reta-sanchez-dimitir-dejar-aforamiento-pierde-29n/20261127010718076280.html"],
+  ["Cierres de campaña (Vozpópuli)", "https://www.vozpopuli.com/espana/politica/elecciones-generales-en-directo-sanchez-y-colau-cierran-la-campana-en-madrid-feijoo-en-sevilla-y-abascal-en-valencia.html"],
+  ["Debate de ocho portavoces en RTVE (Vozpópuli)", "https://www.vozpopuli.com/actualidad/debate-elecciones-2026-hoy-horario-y-donde-ver-a-gabriel-rufian-ester-munoz-miriam-nogueras-y-emilio-delgado-en-rtve.html"],
   ["Últimas encuestas del 23 nov. (Infobae/EFE)", "https://www.infobae.com/espana/agencias/2026/11/23/los-ultimos-sondeos-afianzan-al-pp-como-primera-fuerza-y-apuntan-a-una-mayoria-con-vox/"],
   ["40dB., preelectoral II, 23 nov. (PDF)", "https://ep00.epimg.net/infografias/encuestas40db/2026/11-preelectoral2/PE2-cbe680f8658575bfec9654dda53767bbd334f392/2026_11_preelectoral2_voto.pdf"],
   ["CIS, barómetro de noviembre (estudio 3587)", "https://www.cis.es/es/w/avance-de-resultados-del-estudio-3587-bar%C3%B3metro-de-noviembre-2026-"],
