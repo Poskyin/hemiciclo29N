@@ -98,7 +98,7 @@ function show(id, push){
 function daysLeft(){ const ms = new Date(ELECTION_DATE) - new Date(); return Math.max(0, Math.ceil(ms/86400000)); }
 function renderCount(){
   const d = daysLeft();
-  $("#count").innerHTML = d>0 ? `Faltan <strong class="num">${d}</strong> días` : `<strong>Jornada electoral</strong>`;
+  $("#count").innerHTML = d>0 ? `Faltan <strong class="num">${d}</strong> días` : (typeof RESULTS!=="undefined" ? `<strong>Resultados del 29-N</strong>` : `<strong>Jornada electoral</strong>`);
 }
 
 /* ---------- RESUMEN ---------- */
@@ -109,26 +109,35 @@ function renderResumen(){
   const maxV = 40;
   const today = new Date().toISOString().slice(0,10);
   const next = CALENDAR.filter(c => c.d >= today).slice(0,3);
+  const R = typeof RESULTS!=="undefined" ? RESULTS : null;
+  const S = R ? R.seats : sim;
   $("#v-resumen").innerHTML = `
   <section class="hero">
     <div class="stack">
       <span class="eyebrow">Elecciones generales · Congreso y Senado</span>
-      <h1>Domingo <em>29 de noviembre</em> de 2026</h1>
-      <p class="lead">Consulta qué propone cada partido, qué dicen las encuestas, cómo se traducen en escaños y qué mayorías son posibles.${SITE?"":" Y pregunta a Claude lo que no encuentres."}</p>
+      <h1>${R?"Resultados del":"Domingo"} <em>29 de noviembre</em> de 2026</h1>
+      <p class="lead">${R?"Gana el PP con 132 escaños. PP y Vox suman 184 y, con los 2 de UPN, 186: diez más que la mayoría absoluta.":"Consulta qué propone cada partido, qué dicen las encuestas, cómo se traducen en escaños y qué mayorías son posibles."}${SITE?"":" Y pregunta a Claude lo que no encuentres."}</p>
       <div class="hero-facts">
-        <div class="fact"><b class="num">${daysLeft()}</b><span>días para votar</span></div>
+        ${R?`<div class="fact"><b class="num">${fmt(R.turnout,1)}%</b><span>participación</span></div>
+        <div class="fact"><b class="num">${R.seats.PP}</b><span>escaños del PP</span></div>
+        <div class="fact"><b class="num">${R.seats.PP+R.seats.VOX+R.seats.UPN}</b><span>PP + Vox + UPN</span></div>
+        <div class="fact"><b class="num">176</b><span>mayoría absoluta</span></div>`:`<div class="fact"><b class="num">${daysLeft()}</b><span>días para votar</span></div>
         <div class="fact"><b class="num">350</b><span>diputados</span></div>
         <div class="fact"><b class="num">176</b><span>mayoría absoluta</span></div>
-        <div class="fact"><b class="num">52</b><span>circunscripciones</span></div>
+        <div class="fact"><b class="num">52</b><span>circunscripciones</span></div>`}
       </div>
     </div>
     <div class="panel stack">
-      <div class="row" style="justify-content:space-between"><span class="eyebrow">Proyección con la media de ${n} encuestas</span><button class="linkbtn" data-go="escanos">Abrir simulador</button></div>
+      ${R?`<span class="eyebrow">Congreso · escrutinio provisional</span>
+      <div class="hemi-wrap">${hemicycle(R.seats,{center:R.seats.PP, sub:"escaños de PP · mayoría 176"})}</div>
+      ${legend(R.seats)}
+      <p class="small muted">${esc(R.status)}</p>`:`<div class="row" style="justify-content:space-between"><span class="eyebrow">Proyección con la media de ${n} encuestas</span><button class="linkbtn" data-go="escanos">Abrir simulador</button></div>
       <div class="hemi-wrap">${hemicycle(sim,{center:sim.PP, sub:"escaños de PP · mayoría 176"})}</div>
       ${legend(sim)}
-      <p class="small muted">Modelo propio: resultados de 2023 por provincia + media de encuestas (sin CIS) + D'Hondt con barrera del 3%. No es una encuesta.</p>
+      <p class="small muted">Modelo propio: resultados de 2023 por provincia + media de encuestas (sin CIS) + D'Hondt con barrera del 3%. No es una encuesta.</p>`}
     </div>
   </section>
+${R?resultsSection(avg, sim):""}
 
   <section class="stack">
     <h3>Lo último</h3>
@@ -137,14 +146,14 @@ function renderResumen(){
 
   <section class="grid2">
     <div class="panel stack">
-      <span class="eyebrow">Estimación de voto · media desde el 1 de sept.</span>
+      <span class="eyebrow">${R?"Lo que decían las encuestas · media final":"Estimación de voto · media desde el 1 de sept."}</span>
       <div class="bars">${order.map(k=>`<div class="bar"><span class="nm"><i class="dot" style="background:${color(k)}"></i>${esc(sname(k))}</span><span class="tr"><i style="width:${(avg[k]/maxV*100).toFixed(1)}%;background:${color(k)}"></i></span><span class="v num">${fmt(avg[k])}%</span></div>`).join("")}</div>
       <p class="small muted">Última encuesta de cada empresa publicada desde el 1 de septiembre. Datos a ${UPDATED}. <button class="linkbtn" data-go="encuestas">Ver todas las encuestas</button> · <button class="linkbtn" data-go="grupos">Voto por edad, sexo y profesión</button></p>
     </div>
     <div class="panel stack">
-      <span class="eyebrow">¿Quién suma 176? · con la proyección media</span>
-      <div class="blocs">${BLOCS.slice(0,4).map(b=>{ const s = sumOf(sim,b.ks); return `<div class="bloc"><span class="lbl">${esc(b.name)}</span><span class="n num">${s}</span><div class="meter"><i style="width:${(s/350*100).toFixed(1)}%"></i><span class="maj"></span></div><span class="state ${s>=176?"ok":"no"}">${s>=176?"Mayoría absoluta":"Le faltan "+(176-s)}</span></div>`; }).join("")}</div>
-      <p class="small" id="res-prob"><span class="muted">Calculando la probabilidad de mayoría…</span></p>
+      <span class="eyebrow">¿Quién suma 176? · ${R?"con el resultado":"con la proyección media"}</span>
+      <div class="blocs">${BLOCS.slice(0,4).map(b=>{ const s = sumOf(S,b.ks); return `<div class="bloc"><span class="lbl">${esc(b.name)}</span><span class="n num">${s}</span><div class="meter"><i style="width:${(s/350*100).toFixed(1)}%"></i><span class="maj"></span></div><span class="state ${s>=176?"ok":"no"}">${s>=176?"Mayoría absoluta":"Le faltan "+(176-s)}</span></div>`; }).join("")}</div>
+      ${R?`<p class="small muted">Escaños del escrutinio provisional.</p>`:`<p class="small" id="res-prob"><span class="muted">Calculando la probabilidad de mayoría…</span></p>`}
     </div>
   </section>
 
@@ -168,7 +177,39 @@ function renderResumen(){
       </div>
     </div>
   </section>`;
-  runProb(avg, s => { const el = $("#res-prob"); if (el) el.innerHTML = `Simulando ${s.n.toLocaleString("es-ES")} elecciones con el margen de error de las encuestas, PP y Vox suman mayoría absoluta en <b>${pct(s.pRight).toLowerCase()}</b> de los casos y el bloque de la investidura de 2023, en <b>${pct(s.pInv).toLowerCase()}</b>. <button class="linkbtn" data-go="escanos">Cómo se calcula</button>`; });
+  if (!R) runProb(avg, s => { const el = $("#res-prob"); if (el) el.innerHTML = `Simulando ${s.n.toLocaleString("es-ES")} elecciones con el margen de error de las encuestas, PP y Vox suman mayoría absoluta en <b>${pct(s.pRight).toLowerCase()}</b> de los casos y el bloque de la investidura de 2023, en <b>${pct(s.pInv).toLowerCase()}</b>. <button class="linkbtn" data-go="escanos">Cómo se calcula</button>`; });
+}
+
+function resultsSection(avg, sim){
+  const R = RESULTS, num = n => n.toLocaleString("es-ES");
+  const diff = k => R.seats23[k]==null ? '<span class="muted">—</span>' : (d => d>0?`+${d}`:d<0?`${d}`:"=")(R.seats[k]-R.seats23[k]);
+  const res = {}; R.votes.forEach(([k,,p])=>res[k]=p);
+  const cmp = [["PP","PP"],["PSOE","PSOE"],["VOX","VOX"],["FA","FA"],["SALF","SALF"],["POD","POD"]].map(([k])=>{
+    const r = k==="FA" ? res.FA+res.CFV : res[k];
+    return `<tr><td style="text-align:left"><i class="dot" style="background:${color(k)}"></i> ${esc(sname(k))}${k==="FA"?" + Compromís":""}</td><td class="num">${fmt(avg[k])}%</td><td class="num">${fmt(r,2)}%</td><td class="num">${k==="FA"?(sim.FA||0)+(sim.CFV||0)+(sim.UPC||0):(sim[k]||0)} → <b>${k==="FA"?R.seats.FA+R.seats.CFV:R.seats[k]}</b></td></tr>`;}).join("");
+  return `
+  <section class="stack">
+    <h3>Resultados del Congreso</h3>
+    <div class="table-wrap"><table class="mini"><thead><tr><th style="text-align:left">Candidatura</th><th>Votos</th><th>%</th><th>Escaños</th><th>vs. 2023</th></tr></thead>
+    <tbody>${R.votes.map(([k,v,p])=>`<tr><td style="text-align:left"><i class="dot" style="background:${color(k)}"></i> ${esc(sname(k))}</td><td class="num">${num(v)}</td><td class="num">${fmt(p,2)}%</td><td class="num"><b>${R.seats[k]}</b></td><td class="num">${diff(k)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">${esc(R.faNote)} Participación: ${fmt(R.turnout,2)}% de los residentes en España (${num(R.voters)} de ${num(R.census)} electores), frente al ${fmt(R.turnout23,2)}% de 2023. Votos en blanco: ${num(R.blank)}; nulos: ${num(R.nul)}.</p>
+  </section>
+  <section class="grid2">
+    <div class="panel stack">
+      <span class="eyebrow">Encuestas frente al resultado</span>
+      <div class="table-wrap"><table class="mini"><thead><tr><th style="text-align:left">Partido</th><th>Encuestas</th><th>Resultado</th><th>Escaños</th></tr></thead><tbody>${cmp}</tbody></table></div>
+      <p class="small muted">Media: última encuesta de cada empresa (sin CIS). Escaños: los que daba esta web con esa media → los obtenidos. El CIS de noviembre daba al PSOE el 34,4% y al PP el 24,7%.</p>
+    </div>
+    <div class="panel stack">
+      <span class="eyebrow">Senado · senadores elegidos</span>
+      <div class="stack" style="gap:6px">${R.senate.map(([n,v])=>`<div class="row" style="justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:4px 0"><span>${esc(n)}</span><b class="num">${v}</b></div>`).join("")}</div>
+      <p class="small muted">${esc(R.senateNote)}</p>
+    </div>
+  </section>
+  <section class="stack">
+    <h3>Qué pasa ahora</h3>
+    <div class="panel news">${R.next.map(([d,t])=>`<div class="news-item"><b>${esc(d)}</b><span>${esc(t)}</span></div>`).join("")}</div>
+  </section>`;
 }
 
 /* ---------- PARTIDOS ---------- */

@@ -1,5 +1,5 @@
-/* ===== Datos de la plataforma (actualizados el 28 de noviembre de 2026) ===== */
-const UPDATED = "28 de noviembre de 2026";
+/* ===== Datos de la plataforma (actualizados el 2 de diciembre de 2026) ===== */
+const UPDATED = "2 de diciembre de 2026";
 const ELECTION_DATE = "2026-11-29T09:00:00+01:00";
 
 /* Orden de izquierda a derecha para el hemiciclo */
@@ -694,6 +694,19 @@ const GROUPS = {
 
 /* ---------- Encuestas recientes ----------
    d: fecha (fin de campo o publicación según el agregador). seats: escaños publicados por la propia encuestadora. */
+/* Resultados del 29-N: escrutinio provisional del Ministerio del Interior (99,99%), sin el voto exterior (CERA). */
+const RESULTS = {
+  status:"Escrutinio provisional (99,99% escrutado), sin el voto desde el extranjero. El escrutinio oficial, con ese voto, es del 4 al 7 de diciembre y puede mover algún escaño.",
+  turnout:79.52, turnout23:70.41, voters:28593848, census:35957796, blank:359232, nul:303309,
+  seats:{PP:132,PSOE:116,VOX:52,ERC:11,FA:10,BILDU:7,JUNTS:5,AA:4,CFV:3,BNG:3,PNV:3,CC:2,UPN:2,SALF:0,POD:0},
+  seats23:{PP:137,PSOE:121,VOX:33,ERC:7,BILDU:6,JUNTS:7,AA:0,BNG:1,PNV:5,CC:1,UPN:1,SALF:0},
+  votes:[["PP",9203551,32.53],["PSOE",8168941,28.87],["VOX",4555225,16.10],["FA",1434767,5.07],["ERC",849520,3.00],["AA",541427,1.91],["BILDU",514281,1.81],["SALF",462618,1.63],["JUNTS",428895,1.51],["CFV",395727,1.39],["BNG",287072,1.01],["PNV",257067,0.90],["CC",129066,0.45],["UPN",118540,0.41],["POD",91891,0.32]],
+  faNote:"Frente Amplio incluye a Comuns (3 escaños), Chunta (1) y Ara Més (1). Compromís-Front Valencià, con Podem, va aparte. En 2023, Sumar sacó 31 escaños.",
+  senate:[["PP",126],["Senado de Progreso (PSOE y aliados)",54],["PSOE en solitario",14],["ERC–EH Bildu",9],["UPN–PP",2],["PSOE y aliados en Mallorca y Formentera",2],["Agrupación Socialista Gomera",1],["Agrupación Herreña Independiente",1]],
+  senateNote:"209 senadores elegidos. Con los designados por los parlamentos autonómicos, PP y UPN suman unos 151; Vox no saca ninguno en las urnas, pero tiene designados.",
+  next:[["4–7 dic.","Escrutinio oficial en las juntas provinciales, con el voto exterior"],["23 dic.","A las 10:00 se constituyen el Congreso y el Senado y eligen sus Mesas"],["Después","Ronda de consultas del Rey y debate de investidura, previsiblemente en enero. En la primera votación hacen falta 176 votos; en la segunda, más síes que noes"]]
+};
+
 const POLLS = [
   {firm:"GESOP", media:"The Adelaide Review (Australia)", d:"2026-11-27", field:"Seguimiento diario 24–26 nov. · 900 · teléfono", PP:33.0,PSOE:28.0,VOX:16.4,FA:8.0,POD:0.7,SALF:1.8,ERC:2.7,JUNTS:1.0, seats:"PP 132–138 · PSOE 108–113 · Vox 53–57 · FA con Compromís y UPC 12–15 · ERC 9–12 · Junts 3–4 · Podemos 0 · SALF 0"},
   {firm:"GESOP", media:"The Adelaide Review (Australia)", d:"2026-11-26", field:"Seguimiento diario 23–25 nov. · 902 · teléfono", PP:32.8,PSOE:28.1,VOX:16.5,FA:8.2,POD:0.7,SALF:1.5,ERC:2.5,JUNTS:1.0, seats:"PP 131–137 · PSOE 108–113 · Vox 53–57 · FA con Compromís y UPC 13–16 · ERC 9–12 · Junts 3–5 · Podemos 0 · SALF 0"},
@@ -862,24 +875,23 @@ const CALENDAR = [
   {d:"2026-11-25", t:"Último día para depositar el voto por correo en Correos. Se superó el millón de votos por correo", k:"hecho"},
   {d:"2026-11-26", t:"Debate a cuatro Sánchez–Feijóo–Abascal–Colau, organizado por la Academia de Televisión y moderado por María Casado: 10,2 millones de espectadores (70,6% de cuota). Sin Podemos", k:"hecho"},
   {d:"2026-11-27", t:"Cierres de campaña: Sánchez (Caja Mágica) y Colau (Villaverde) en Madrid, Feijóo en Sevilla, Abascal en Valencia. Termina la campaña (24:00 h)", k:"hecho"},
-  {d:"2026-11-28", t:"Jornada de reflexión", k:"plazo"},
-  {d:"2026-11-29", t:"Elecciones generales: Congreso y Senado", k:"votante"},
+  {d:"2026-11-28", t:"Jornada de reflexión", k:"hecho"},
+  {d:"2026-11-29", t:"Elecciones generales: gana el PP (132 escaños); PP, Vox y UPN suman 186. Participación del 79,5%", k:"hecho"},
+  {d:"2026-11-30", t:"Pedro Sánchez dimite como secretario general del PSOE y no recogerá su acta; una gestora dirigirá el partido", k:"hecho"},
+  {d:"2026-12-04", t:"Empieza el escrutinio oficial en las juntas provinciales, con el voto exterior (hasta el 7)", k:"plazo"},
   {d:"2026-12-23", t:"Sesión constitutiva de las nuevas Cortes (10:00 h)", k:"plazo"}
 ];
 
 /* ---------- Novedades (Resumen · «Lo último») ---------- */
 const NEWS = [
-  ["24–27 nov.", "GESOP publica un seguimiento diario en el medio australiano The Adelaide Review. El cuarto (27 nov.) da al PP el 33,0%, al PSOE el 28,0%, a Vox el 16,4% y al Frente Amplio el 8,0%; PP y Vox sumarían entre 185 y 195 escaños. Con él, la media queda en PP 31,2%, PSOE 28,5%, Vox 18,3% y FA con Compromís 6,7%."],
-  ["27 nov.", "Último día de campaña. Sánchez cierra en la Caja Mágica (Madrid) y pide el voto útil en las provincias pequeñas; Colau, en Villaverde (Madrid); Feijóo, en Sevilla tras pasar por Barcelona; Abascal, en la plaza de toros de Valencia. Montero cierra en Madrid con Pablo Iglesias."],
-  ["26 nov.", "Debate a cuatro (Academia de Televisión, moderado por María Casado): 10,2 millones de espectadores y 70,6% de cuota. Bloques: vivienda, economía, corrupción, inmigración y pactos."],
-  ["26 nov.", "En el debate, Sánchez y Colau coincidieron contra un Gobierno de PP y Vox, aunque Colau le pidió más medidas sobre alquileres. Feijóo y Abascal no se dirigieron la palabra; solo chocaron por Mercosur. Sánchez pidió a PP y Vox que reconozcan el resultado; Feijóo le retó a dejar el escaño y el aforamiento si pierde."],
-  ["25 nov.", "Termina el plazo para depositar el voto por correo: se supera el millón de votos, un 59% menos que en 2023."],
-  ["23 nov.", "Debate de ocho portavoces en RTVE, sin Podemos. Rufián habló también en nombre de su alianza con Podemos."],
-  ["20–23 nov.", "Última tanda de encuestas publicadas en España: 20 privadas, además del CIS. Desde el 24 la ley prohíbe publicarlas en España."],
-  ["23 nov.", "El barómetro de noviembre del CIS da al PSOE el 34,4% y al PP el 24,7%; Vox baja al 15,6%."],
-  ["23 nov.", "Sánchez anuncia un impuesto a los patrimonios de más de 100 millones. Feijóo promete tres leyes de vivienda, una auditoría general y un plan para el tren en Andalucía en su primer Consejo de Ministros."],
-  ["21 nov.", "La Junta Electoral confirma que Podemos no estará en el debate a cuatro y pide a las cadenas que le compensen con información."],
-  ["19 nov.", "Cara a cara Sánchez–Feijóo: casi 10 millones de espectadores (69,7% de cuota)."],
+  ["1–2 dic.", "Feijóo y Abascal tienen un primer contacto. Vox no aclara si pedirá entrar en el Gobierno; Abascal pone como exigencias la «remigración», la «prioridad nacional» y la desregulación. El PSOE descarta facilitar la investidura de Feijóo."],
+  ["30 nov.", "Pedro Sánchez dimite como secretario general del PSOE, deja la presidencia de la Internacional Socialista y no recogerá su acta. Una gestora dirigirá el partido hasta un congreso tras las autonómicas y municipales de 2027."],
+  ["30 nov.", "Irene Montero deja la política institucional y su escaño europeo tras quedarse Podemos fuera del Congreso (0,32%). Colau pide a la izquierda coordinarse «desde ya»."],
+  ["29 nov.", "Resultados: PP 132 escaños (32,5%), PSOE 116 (28,9%), Vox 52 (16,1%), ERC 11, Frente Amplio 10, EH Bildu 7, Junts 5, Adelante Andalucía 4, Compromís, BNG y PNV 3, CC y UPN 2. PP y Vox suman 184 y, con UPN, 186. Participación del 79,5%, casi 13 puntos más que en 2023."],
+  ["29 nov.", "Senado: el PP gana 126 senadores y UPN-PP 2; Senado de Progreso 54, PSOE en solitario 14, ERC-EH Bildu 9."],
+  ["24–28 nov.", "GESOP publicó un seguimiento diario en The Adelaide Review durante la veda de encuestas; el cuarto daba PP 33,0%, PSOE 28,0%, Vox 16,4% y Frente Amplio 8,0%."],
+  ["26 nov.", "Debate a cuatro: 10,2 millones de espectadores (70,6% de cuota)."],
+  ["23 nov.", "Última tanda de encuestas publicadas en España: 20 privadas y el CIS."],
 ];
 
 
@@ -901,7 +913,8 @@ const CONTEXT = [
   ["12–15 nov. 2026","Vox (12), Frente Amplio (12) y PSOE (15) presentan sus programas. Se cierran los debates: cara a cara el 19, portavoces el 23 y debate a cuatro el 26."],
   ["17–19 nov. 2026","Podemos, EH Bildu y Junts publican sus programas. Cara a cara Sánchez–Feijóo, con casi 10 millones de espectadores."],
   ["23 nov. 2026","Último día para publicar encuestas. Todas las privadas salvo SW Demoscopia y Cluster17 dan ganador al PP, y todas las que publican escaños salvo SW Demoscopia dan mayoría a PP y Vox. El CIS de noviembre pone primero al PSOE."],
-  ["26 nov. 2026","Debate a cuatro con Sánchez, Feijóo, Abascal y Colau: 10,2 millones de espectadores. Sánchez y Colau se trataron como posibles socios; Feijóo y Abascal no se dirigieron la palabra."]
+  ["26 nov. 2026","Debate a cuatro con Sánchez, Feijóo, Abascal y Colau: 10,2 millones de espectadores. Sánchez y Colau se trataron como posibles socios; Feijóo y Abascal no se dirigieron la palabra."],
+  ["29 nov. 2026","Elecciones generales: gana el PP con 132 escaños; PP, Vox y UPN suman 186. El PSOE baja a 116 y Sánchez deja la secretaría general al día siguiente."]
 ];
 
 /* ---------- Parlamentos autonómicos (resultado de las últimas elecciones de cada comunidad) ----------
@@ -968,6 +981,13 @@ const PARLIAMENTS = [
 ];
 
 const SOURCES = [
+  ["Resultados por candidatura (Observatorio Electoral, ColPolSoc)", "https://www.colpolsoc.org/colpolsoc/observatorio-electoral/elecciones-generales-2026/resultados-29n"],
+  ["Resultados del 29N, voto a voto (DatosClaros)", "https://www.datosclaros.es/resultados-29n-congreso-escanos-participacion/"],
+  ["Resultados del Senado (Newtral)", "https://www.newtral.es/directo-resultados-senado-elecciones/20261129/"],
+  ["Sánchez dimite como secretario general (Infobae)", "https://www.infobae.com/espana/2026/11/30/pedro-sanchez-dimite-deja-su-cargo-como-secretario-general-del-psoe-tras-la-derrota-electoral-del-29n/"],
+  ["Primer contacto PP–Vox (Moncloa.com)", "https://www.moncloa.com/2026/12/01/negociacion-pp-vox-investidura-feijoo-3478725/"],
+  ["Plazos tras el 29N (Telecinco)", "https://www.telecinco.es/noticias/espana/20261130/plazos-fechas-investidura-formacion-cortes-gobierno-elecciones-generales-2026-29n_18_020849169.html"],
+  ["Montero deja la política institucional (Newtral)", "https://www.newtral.es/partidos-politicos-congreso-diputados-29n/20261130/"],
   ["GESOP en The Adelaide Review, tercera entrega (Libertad Digital)", "https://www.libertaddigital.com/espana/2026-11-27/tercer-sondeo-australiano-fuerte-subida-del-pp-caida-del-psoe-y-recuperacion-del-frente-amplio-7498257/"],
   ["The Adelaide Review", "https://www.adelaidereview.com.au"],
   ["Audiencia del debate a cuatro (elDiario.es / Vertele)", "https://www.eldiario.es/vertele/audiencias-tv/jueves-26-noviembre-2026-debate-cuatro-10-millones-siguen-la-1-rtve-lider-antena-3-cuatro-consolidada-telecinco-sanchez-feijoo-colau-abascal_1_13697826.html"],
